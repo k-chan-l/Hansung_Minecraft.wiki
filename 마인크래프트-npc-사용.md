@@ -20,7 +20,7 @@ npc plugin은 기존의 Citizens2 plugin을 이용하여 만든다. 따라서 AP
 이 코드를 생성한 마인크래프트 플러그인 프로젝트의 pom.xml파일의 repositories안에 추가하면 된다.
 
 
-![alt_text](images/image1.png "image_tooltip")
+![alt_text](https://user-images.githubusercontent.com/71301248/148763237-8a4a3c52-67ed-40c6-b16e-eaec67f5109f.png "image_tooltip")
 
 
 기존에 있던 것이 있으니 아래에 넣어두면 된다.
@@ -43,7 +43,7 @@ npc plugin은 기존의 Citizens2 plugin을 이용하여 만든다. 따라서 AP
 
 
 
-![alt_text](images/image2.png "image_tooltip")
+![alt_text](https://user-images.githubusercontent.com/71301248/148763226-e0213902-45ba-4673-8178-893223209ac8.png "image_tooltip")
 
 
 
@@ -58,7 +58,7 @@ depend: [ Citizens ]
 을 plugin.yml 파일에 추가한다.
 
 
-![alt_text](images/image3.png "image_tooltip")
+![alt_text](https://user-images.githubusercontent.com/71301248/148763213-77aa1c4f-1d1f-4b6b-97fc-17cb1252918f.png "image_tooltip")
 
 
 
@@ -69,19 +69,19 @@ depend: [ Citizens ]
 [해당링크](https://ci.citizensnpcs.co/job/Citizens2/)로 접속해서 다운로드
 
 
-![alt_text](images/image4.png "image_tooltip")
+![alt_text](https://user-images.githubusercontent.com/71301248/148763210-4d96e0e2-a7c5-42a1-8832-c62d9bdb7aae.png "image_tooltip")
 
 
 Citizens-x.x.xxxxxxx.jar 버튼 클릭후 다운로드
 
 
-![alt_text](images/image5.png "image_tooltip")
+![alt_text](https://user-images.githubusercontent.com/71301248/148763202-5dad4fb1-2c85-440b-9e80-c4090f189649.png "image_tooltip")
 
 
 다운 받은 jar 파일을
 
 
-![alt_text](images/image6.png "image_tooltip")
+![alt_text](https://user-images.githubusercontent.com/71301248/148763228-41d6f2a3-3641-43e7-a476-22d3b95ff30b.png "image_tooltip")
 
 
 서버 폴더의 plugins 폴더에 넣고 서버를 실행하면 설치완료
@@ -139,13 +139,13 @@ public void onEnable() {
 메인 클래스에 이벤트를 등록한다.
 
 
-![alt_text](images/image7.png "image_tooltip")
+![alt_text](https://user-images.githubusercontent.com/71301248/148763193-b9e92027-289e-4472-bfd3-e3d8c69f319a.png "image_tooltip")
 
 
 접속시 이렇게 플레이어의 위치에 NPC가 생성됨을 확인 할 수 있다.
 
 
-![alt_text](images/image8.png "image_tooltip")
+![alt_text](https://user-images.githubusercontent.com/71301248/148763236-f2bef574-a38a-44a3-954c-42169d413185.png "image_tooltip")
 
 
 
@@ -170,17 +170,17 @@ public void onEnable() {
 <table>
   <tr>
    <td>
-<img src="images/image9.png" width="" alt="alt_text" title="image_tooltip">
+<img src="https://user-images.githubusercontent.com/71301248/148763212-ad386582-63a0-4b1e-ba34-5876f11e72d3.png" width="" alt="alt_text" title="image_tooltip">
 
    </td>
    <td>
-<img src="images/image10.png" width="" alt="alt_text" title="image_tooltip">
+<img src="https://user-images.githubusercontent.com/71301248/148763204-3192fb2d-be01-4d28-8dc0-b981a5fe8f43.png" width="" alt="alt_text" title="image_tooltip">
 
    </td>
   </tr>
   <tr>
    <td>
-<img src="images/image11.png" width="" alt="alt_text" title="image_tooltip">
+<img src="https://user-images.githubusercontent.com/71301248/148763247-bba94625-59f0-4f7e-8dbb-c6ce0fdbf265.png" width="" alt="alt_text" title="image_tooltip">
 
    </td>
    <td>
@@ -209,7 +209,7 @@ public static void onPlayerJoin(PlayerJoinEvent event) throws IOException {
 onPlayerJoin 이벤트를 수정해서 플레이어 접속시 서버 콘솔에 해당 플레이어의 위치를 찾아 그 위치의 월드 이름을 출력하도록 만들었다.
 
 
-![alt_text](images/image12.png "image_tooltip")
+![alt_text](https://user-images.githubusercontent.com/71301248/148763197-4022cdf7-435f-4846-9318-e09ae88f16e8.png "image_tooltip")
 
 
 이렇게 출력이 되었고 
@@ -217,7 +217,7 @@ onPlayerJoin 이벤트를 수정해서 플레이어 접속시 서버 콘솔에 �
 해당 이름을 입력하고 서버를 실행하였다.
 
 
-![alt_text](images/image13.png "image_tooltip")
+![alt_text](https://user-images.githubusercontent.com/71301248/148763235-5b5cf924-3807-45d5-b87b-278638c52a56.png "image_tooltip")
 
 
 이렇게 지정한 좌표에 npc가 생성되었다.
@@ -228,17 +228,17 @@ onPlayerJoin 이벤트를 수정해서 플레이어 접속시 서버 콘솔에 �
 이제 npc가 생성되었는지를 확인해야하는데 이걸 하는 이유는
 
 
-![alt_text](images/image14.png "image_tooltip")
+![alt_text](https://user-images.githubusercontent.com/71301248/148763205-6a3b7237-bceb-403c-b34e-a15bdcde9da7.png "image_tooltip")
 
 
 서버를 재시작하면 계속해서 중복 생성되기 때문이다.
 
 
-![alt_text](images/image15.png "image_tooltip")
+![alt_text](https://user-images.githubusercontent.com/71301248/148763219-82ae43f5-9d1a-4d56-98c9-da3c052c4528.png "image_tooltip")
 
 
 
-![alt_text](images/image16.png "image_tooltip")
+![alt_text](https://user-images.githubusercontent.com/71301248/148763217-23d4fa29-6fa9-4973-bce8-038fe3f8a5ee.png "image_tooltip")
 
 
 
@@ -273,19 +273,19 @@ public static void onPlayerJoin(PlayerJoinEvent event) throws IOException {
 위의 코드를 바탕으로 플러그인이 실행되었을 때와 플레이어가 접속했을 때 npc 리스트를 불러들였는데 플러그인이 시작되었을 때는
 
 
-![alt_text](images/image17.png "image_tooltip")
+![alt_text](https://user-images.githubusercontent.com/71301248/148763223-62e4181e-59a7-4a33-a6c0-85768c799e3a.png "image_tooltip")
 
 
 이렇게 방금 생성된 npc 하나 밖에 잡지 못했는데
 
 
-![alt_text](images/image18.png "image_tooltip")
+![alt_text](https://user-images.githubusercontent.com/71301248/148763220-14daec4f-749f-4847-bfbf-375cd63af842.png "image_tooltip")
 
 
 플레이어가 접속했을 때는 모든 npc의 리스트를 불러왔다.
 
 
-![alt_text](images/image19.png "image_tooltip")
+![alt_text](https://user-images.githubusercontent.com/71301248/148763199-ecd7b589-b358-4523-a83f-84f3283726b3.png "image_tooltip")
 
 
 실제 게임 내에서도 확인한 결과 9개가 똑같이 생성된 것을 알 수 있다.
@@ -349,31 +349,31 @@ public class NPCCheckAndSpawn implements CommandExecutor {
 <table>
   <tr>
    <td>
-<img src="images/image20.png" width="" alt="alt_text" title="image_tooltip">
+<img src="https://user-images.githubusercontent.com/71301248/148763233-7ee46e22-7741-412f-a0e8-eaebf8a01b64.png" width="" alt="alt_text" title="image_tooltip">
 
    </td>
    <td>
-<img src="images/image21.png" width="" alt="alt_text" title="image_tooltip">
-
-   </td>
-  </tr>
-  <tr>
-   <td>
-<img src="images/image22.png" width="" alt="alt_text" title="image_tooltip">
-
-   </td>
-   <td>
-<img src="images/image23.png" width="" alt="alt_text" title="image_tooltip">
+<img src="https://user-images.githubusercontent.com/71301248/148763242-f016e677-3789-4542-a239-89a781cf49d4.png" width="" alt="alt_text" title="image_tooltip">
 
    </td>
   </tr>
   <tr>
    <td>
-<img src="images/image24.png" width="" alt="alt_text" title="image_tooltip">
+<img src="https://user-images.githubusercontent.com/71301248/148763243-6d3a4746-5eb5-461f-b9e0-5ede6bb54881.png" width="" alt="alt_text" title="image_tooltip">
 
    </td>
    <td>
-<img src="images/image25.png" width="" alt="alt_text" title="image_tooltip">
+<img src="https://user-images.githubusercontent.com/71301248/148763245-d5ec055e-ba68-48b7-a313-a9682e849294.png" width="" alt="alt_text" title="image_tooltip">
+
+   </td>
+  </tr>
+  <tr>
+   <td>
+<img src="https://user-images.githubusercontent.com/71301248/148763224-892d3b64-373b-4e68-8d91-9493af1ba9c8.png" width="" alt="alt_text" title="image_tooltip">
+
+   </td>
+   <td>
+<img src="https://user-images.githubusercontent.com/71301248/148763230-d2bb85b5-6086-4c77-8c50-fa917871596d.png" width="" alt="alt_text" title="image_tooltip">
 
    </td>
   </tr>
