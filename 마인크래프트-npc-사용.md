@@ -410,7 +410,7 @@ NPCSpeechEvent
 이 플러그인의 [깃헙](https://github.com/atesin/LightChatBubbles)을 보면
 
 
-![alt_text](images/image26.png "image_tooltip")
+![alt_text](https://user-images.githubusercontent.com/71301248/149659319-0108b25a-66a1-4045-ad32-2465a11b671a.png "image_tooltip")
 
 
 이렇게 메인에 이벤트리스너와 플러그인 실행시 초기화 시켜주는 코드가 같이 있다. 여기서 봐야될 코드는 onEnable의 registerEvents 부분인데 이부분에서 이벤트를 받아서 실행하는 것으로 보여진다. 아래의 등록된 이벤트를 보면 AsyncPlayerChatEvent e를 확인 할 수 있는데 이것으로 이 이벤트가 플레이어가 대화를 하면 호출되는 이벤트인 것을 알 수 있다.
@@ -420,7 +420,7 @@ NPCSpeechEvent
 [chatBuffer](https://github.com/atesin/LightChatBubbles/blob/master/src/cl/netgamer/lightchatbubbles/ChatBuffer.java)클래스를 확인해 보니 머리 위로 띄우는 문자열을 쪼개고 큐잉 하는 코드가 전부이고 중요한 머리위로 대화를 띄우는 코드는 가장 아래의
 
 
-![alt_text](images/image27.png "image_tooltip")
+![alt_text](https://user-images.githubusercontent.com/71301248/149659321-d340ce69-db40-449b-9ed1-d40b14335285.png "image_tooltip")
 
 
 이 코드를 통해 [chatbubble](https://github.com/atesin/LightChatBubbles/blob/master/src/cl/netgamer/lightchatbubbles/ChatBubbles.java) 클래스로 플레이어 정보, 플레이어 Id, 대화내용을 보내서 출력하는 것을 알 수 있다.
@@ -428,7 +428,7 @@ NPCSpeechEvent
 이 클래스의
 
 
-![alt_text](images/image28.png "image_tooltip")
+![alt_text](https://user-images.githubusercontent.com/71301248/149659323-dce1c69f-5c0f-48c2-a852-5583012e9263.png "image_tooltip")
 
 
 이 부분을 보면 전달받은 Entity 위에 nameTag 형식으로 대화를 띄운다고 할 수 있다.
