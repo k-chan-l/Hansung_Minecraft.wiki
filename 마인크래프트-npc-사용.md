@@ -103,8 +103,6 @@ Citizens-x.x.xxxxxxx.jar 버튼 클릭후 다운로드
 
 6. 주변에 없을 경우 멈춤
 
-7. 도착시 npc 삭제
-
 
 ### 1. 로그인 시에 특정 npc 생성
 
@@ -384,3 +382,141 @@ npc가 존재하면 npc를 더이상 만들지 않는다.
 
 
 ### 4. npc 대화
+
+npc 대화의 경우 대화하면 채팅창에 출력하는 것이 아닌 머리위로 띄우는 것을 구현하려고 한다. 우선 기본적으로 대화를 출력하기 위한 코드는 이것이다.
+
+
+```
+npc.getDefaultSpeechController().speak(new SpeechContext((String)"hi"));
+```
+
+
+npc 객체를 통해 대화를 출력하도록 하는 코드인데 이 코드가 실행되면
+
+
+```
+NPCSpeechEvent
+```
+
+
+를 호출한다.
+
+여기서는 이 이벤트를 이용하여 이이벤트가 호출되면 출력된 대화를 받아 머리위에 띄우는 코드를 구현하려한다.
+
+기본적으로 Citizen2의 npc가 말하는 대화를 따로 머리 위로 띄우는 플러그인을 찾지 못하였다. 따라서 기존에 존재하는 다른 플러그인을 따서 사용하기로 하였다.
+
+[플러그인](https://dev.bukkit.org/projects/light-chat-bubbles)은 다른 것도 종류가 많았지만 이 플러그인이 가장 가볍고 수정하기도 용이해서 이 플러그인을 선택하였다.
+
+이 플러그인의 [깃헙](https://github.com/atesin/LightChatBubbles)을 보면
+
+
+![alt_text](images/image26.png "image_tooltip")
+
+
+이렇게 메인에 이벤트리스너와 플러그인 실행시 초기화 시켜주는 코드가 같이 있다. 여기서 봐야될 코드는 onEnable의 registerEvents 부분인데 이부분에서 이벤트를 받아서 실행하는 것으로 보여진다. 아래의 등록된 이벤트를 보면 AsyncPlayerChatEvent e를 확인 할 수 있는데 이것으로 이 이벤트가 플레이어가 대화를 하면 호출되는 이벤트인 것을 알 수 있다.
+
+여기서는 불려지면 chatBuffer라는 클래스를 불려서 해당 발언을 한 플레이어와 메시지를 전달하여 해당 플레이어 위로 띄우는 것으로 보여진다.
+
+[chatBuffer](https://github.com/atesin/LightChatBubbles/blob/master/src/cl/netgamer/lightchatbubbles/ChatBuffer.java)클래스를 확인해 보니 머리 위로 띄우는 문자열을 쪼개고 큐잉 하는 코드가 전부이고 중요한 머리위로 대화를 띄우는 코드는 가장 아래의
+
+
+![alt_text](images/image27.png "image_tooltip")
+
+
+이 코드를 통해 [chatbubble](https://github.com/atesin/LightChatBubbles/blob/master/src/cl/netgamer/lightchatbubbles/ChatBubbles.java) 클래스로 플레이어 정보, 플레이어 Id, 대화내용을 보내서 출력하는 것을 알 수 있다.
+
+이 클래스의
+
+
+![alt_text](images/image28.png "image_tooltip")
+
+
+이 부분을 보면 전달받은 Entity 위에 nameTag 형식으로 대화를 띄운다고 할 수 있다.
+
+즉, 해당 플러그인이 실행되는 AsyncPlayerChatEvent 부분과 여기서 전달되는 Player, PlayerId 부분만 npc에 맞도록 수정만 하면 npc 채팅 이벤트가 발생하였을 때 npc 머리위로 글자를 띄우는 것이 가능하다.
+
+
+### 5. npc 이동
+
+npc 이동은 
+
+
+```
+Location loc = new Location(getServer().getWorld("world"),-26.0, 64.0, 170.0);
+npc.getNavigator().setTarget(loc);
+```
+
+
+이 코드를 통해서 동작한다.
+
+그런데 npc 이동 중 3가지 문제점이 발견되었다.
+
+
+
+1. npc 최초 소환 후 이동 명령 실행시 해당 위치로 이동하지 않고 순간이동함
+2. npc 이동거리가 일정 거리를 초과하면 해당위치로 순간이동 함
+3. npc 이동 중 일정 시간이 지나면 도중에 자동으로 정지함
+
+1번 문제의 경우 스케줄링을 이용하여 소환 후 5초동안 대기한 후 이동 하도록 하여 해결 하였다.
+
+2번 문제는 
+
+
+```
+npc.getNavigator().getLocalParameters().range(255f);
+```
+
+
+이 코드를 통해 해결 하는데
+
+npc의 네비게이터를 찾아 해당 npc의 파라메터 값 중 인식 범위를 늘려 순간이동 하지 않도록 만들었다. 기본적으로 값은 64이다.
+
+3번 문제는 또 다시 스케줄링을 통해 1초마다 반복하며
+
+
+```
+if (!npc.getNavigator().isNavigating()) {//움직이지 않을 경우
+pathto(npc, loc);
+```
+
+
+이 코드를 실행해 npc의 네비게이터가 길 안내를 멈췄을 경우 다시 길안내를 실행하도록 하였다.
+
+
+### 6. 주변에 없을 경우 멈춤
+
+
+```
+if(isDistanceOverNum(npc.getEntity().getLocation(), player.getLocation(), 10))
+```
+
+
+이런 함수를 만들어 실행 하면 인풋의 2위치를 입력된 거리만큼 떨어져 있는지 여부를 반환하게 하였다.
+
+그리고 입력된 거리 이상 떨어져있으면 npc는 이동을 정지하고 플레이어를 바라보면서 특정한 대사를 출력하도록 만들었다.
+
+
+```
+npc.getNavigator().cancelNavigation();
+npc.faceLocation(player.getLocation());
+npc.getDefaultSpeechController().speak(new SpeechContext((String) "얼른 이리로와"));
+```
+
+
+이렇게 코드를 이용하여  npc를 강제로 정지하게 하면 때때로  npc 이동을 실행해도 움직이지 않고 먹통이 되는 현상이 발생하였다. 그래서 npc를 다시 리스폰 시키도록 하여 움직일 때 오류가 없도록 만들었다.
+
+
+```
+Location temp = npc.getEntity().getLocation();
+npc.despawn();
+npc.spawn(temp);
+```
+
+
+이렇게 문제를 해결 했는데 이럴경우 npc와 대사가 분리 되어 npc는 이동하는데 대사만 둥둥 떠다니는 현상이 발견되었다. 자주 발생하는 현상도 아닌데 대사와 npc가 계속해서 분리되면 겉 보기에 좋지 않은 것 같아 조건문을 통해 해당 현상이 발생 할 때만 npc를 재생성 하도록 하였다.
+
+이럴 경우 또 다시 문제가 생기게 되었는데 왜인지 모르겠지만 기존에 잘 가던 npc가 플레이어와 자신의 위치를 확인하는 중 플레이어가 해당 거리 안으로 들어올경우 조건이 꼬여 npc가 멈추는 현상이 발생하였다.
+
+해당 문제는 flag를 통해 반복 실행되면 다시 삭제후 재 소환 하도록 코드를 수정했다.
+
+그 후에도 계속 npc가 끼이는 현상을 발견했는데 npc의 y좌표를 약간 증가시켜 재소환을 하니 npc가 끼이지 않게 되어 문제를 해결 하였다.
