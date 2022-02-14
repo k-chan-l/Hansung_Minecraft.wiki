@@ -139,6 +139,7 @@ mvn clean, mvn package, mvn install 이 3 명령어를 순서대로 실행해 �
    <groupId>[그룹 이름]</groupId>
    <artifactId>[아티팩트 ID]</artifactId>
    <version>[버전]</version>
+   <scope>provided</scope>
 </dependency>
 ```
 
@@ -218,7 +219,7 @@ EVENT는 이렇게 maven 라이브러리로 만들고 MQTT와 BLOCK변경에서 
 
 똑같은 라이브러리를 불러와서 사용해도 다른 플러그인 에서는 같은 이벤트로 인식되지 않았다.
 
-POM.xml파일 아래에
+POM.xml파일 version 아래에
 
 
 ```
