@@ -223,3 +223,9 @@ public final class lungrowValueUpdateEvent extends Event{
 이렇게 이벤트를 활용하면 도중에 코드에 문제가 생겨도 이벤트 이후에 있는 코드 작성중 문제가 생기면 해당 부분만 수정하면 되서 이득이 된다.
 
 그리고 이벤트를 기준으로 플러그인을 생성하면 구조가 더 단순해 지는데 동일한 커스텀 이벤트를 다른 플러그인에서 공유 할 수 있는 방법을 사용하면 가능 할 것 같다.
+
+---
+
+이벤트를 통해서 사용되도록 코드를 변경하였다.
+
+이벤트 전용 메소드 제작방법은 [여기](https://github.com/k-chan-l/Hansung_Minecraft/wiki/%EB%A7%88%EC%9D%B8%ED%81%AC%EB%9E%98%ED%94%84%ED%8A%B8-JAVA-API#%EC%99%B8%EB%B6%80%EC%97%90%EC%84%9C-%EC%82%AC%EC%9A%A9%EA%B0%80%EB%8A%A5%ED%95%9C-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%EB%A7%8C%EB%93%A4%EA%B8%B0)를 참조하면 된다.
