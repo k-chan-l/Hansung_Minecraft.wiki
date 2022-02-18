@@ -4,7 +4,7 @@
 
 만들어야 하는 라이브러리는 사용하는 사용하는 빌드 툴에 따라 달라진다. 여기서는 maven 을 이용하여 만들어 보겠다.
 
-Intellij를 사용하니 [여기](https://github.com/k-chan-l/Hansung_Minecraft/wiki/JAVA-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%EC%A0%81%EC%9A%A9%ED%95%98%EA%B8%B0#%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%EC%83%9D%EC%84%B1)를 참고해서 설치 후에 따라하길 바란다.
+Intellij를 사용하니 [여기](https://github.com/k-chan-l/Hansung_Minecraft/wiki/%EC%82%AC%EC%9A%A9%EB%B0%A9%EB%B2%95)를 참고해서 설치 후에 따라하길 바란다.
 
 
 ## 라이브러리 생성
