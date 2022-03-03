@@ -7,9 +7,9 @@
 ## 구조도
 
 
-![drawing](https://user-images.githubusercontent.com/71301248/154488712-aa176ae9-f051-4503-b560-b40fe321db36.png)
+![drawing](https://user-images.githubusercontent.com/71301248/156567528-e16a68d7-cfb2-4793-8bfe-3d6ce20b147d.png)
 
-간단하게는 다른 모든 플러그인들이 Lungrow Event를 통해 다른 플러그인과 주고받는 구조이다.
+위의 구조대로 플러그인이 동작한다. 여기서 화살표는 event를 의미한다.
 
 
 ---
@@ -18,7 +18,7 @@
 ## 동작 순서도
 
 
-![drawing](https://user-images.githubusercontent.com/71301248/154488720-753d5a85-054b-40b3-956e-5c3a31e232c8.png)
+![drawing](https://user-images.githubusercontent.com/71301248/156567535-67bfccc0-b986-46d5-9155-4172a416a9ca.png)
 
 1. 서버가 시작되고 플레이어가 접속(playerJoinEvent)하면 해당 플레이어의 닉네임을 바탕으로 http get요청을 통해 DynamoDB에서 해당 플레이어의 정보 JSON String형식으로 받아온다(httpGetClearEvent).
 
@@ -28,7 +28,7 @@
 ---
 
 
-![drawing](https://user-images.githubusercontent.com/71301248/154488725-d24307d3-a0fc-43d7-a812-fe1d652e461b.png)
+![drawing](https://user-images.githubusercontent.com/71301248/156567543-a431a914-5f3e-465e-a6b8-99ea7d684fd0.png)
 
 1. JsonObjectParsingEvent를 받으면 JSON Object에서 npc의 도착지점을 받는다.
 
@@ -42,7 +42,7 @@
 ---
 
 
-![drawing](https://user-images.githubusercontent.com/71301248/154488737-7ad39605-0c17-4e4d-9723-1acd0f58c9ab.png)
+![drawing](https://user-images.githubusercontent.com/71301248/156567555-e75ba816-9f66-4933-9b46-199a8e45d1f9.png)
 
 1. npcSpeakEvent가 실행되면 npc위에 말풍선을 띄운다.(Holographic Display 이용)
 
@@ -50,7 +50,7 @@
 ---
 
 
-![drawing](https://user-images.githubusercontent.com/71301248/154488746-8b50ed9d-2ae4-4a14-8669-29ced4982ba9.png)
+![drawing](https://user-images.githubusercontent.com/71301248/156567562-f25ce4c7-6c50-4f54-9149-9d2f9c88dfd6.png)
 
 1. JsonObjectParsingEvent를 통해 받은 JSON Object에서 MQTT에서 구독할 Subject를 뽑아낸다.
 
@@ -62,7 +62,7 @@
 ---
 
 
-![drawing](https://user-images.githubusercontent.com/71301248/154489151-4d05a50c-5a4d-4bcd-adcf-0430ccf8f79c.png)
+![drawing](https://user-images.githubusercontent.com/71301248/156567567-4f04ab3a-1bfb-49ef-be54-4dd7edad0603.png)
 
 1. lungrowValueUpdateEvent를 통해 받은 inhale, exhale 값으로 MqttHolo의 값을 업데이트 한다.
 
@@ -74,7 +74,7 @@
 ---
 
 
-![drawing](https://user-images.githubusercontent.com/71301248/154488759-1b27cd24-81f1-42a3-b321-8af3ca4c40a6.png)
+![drawing](https://user-images.githubusercontent.com/71301248/156567575-9e92d3bc-0941-49a6-b245-30699dd50e1c.png)
 
 1. JsonObjectParsingEvent를 통해 JSON Object를 받아 저장한다. 
 
@@ -84,12 +84,20 @@
 ---
 
 
-![drawing](https://user-images.githubusercontent.com/71301248/154488771-ecda865c-0c10-4650-8e9f-66d8f96c14b6.png)
+![drawing](https://user-images.githubusercontent.com/71301248/156567580-fe9f4ea0-67c9-489c-85ec-91f9ca51ee59.png)
 
 1. 플레이어 종료시 playerQuitEvent를 발생 Checkpath의 경우 지금까지 기록된 경로를 모두 저장 그후 현재 시간까지 JSON Object의 SK 저장한다.  Mattholo의 경우 해당 플레이어의 holographic display를 전부 삭제, Mqttlungrow의 경우 lungrow 커넥션을 종료한다, NPCPlugin은 생성된 NPC를 삭제한다.
 
 2. JSON Object를 추가한 playerExitWithJsonObejctEvent를 호출한다.
 
-3. 해당 JSON Object를 http connection으로 전달한다.
+3. 해당 JSON Object를 post method를 통해 DynamoDB로 전달한다.
 
-4. 해당 JSON Object를 post method를 통해 DynamoDB로 전달한다.
+
+---
+
+
+![drawing](https://user-images.githubusercontent.com/71301248/156567586-5a5a11f6-9523-450d-9c1f-325c357608e0.png)
+
+커맨드를 입력하면 현재 플레이어의 방향을 측정하여 해당 방향에 맞도록 블록을 생성한다.
+
+글자들을 Boolean 타입의 배열로 저장해두어 배경과 글자를 분리한다.
