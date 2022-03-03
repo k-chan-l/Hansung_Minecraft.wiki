@@ -61,3 +61,11 @@ npc가 말하는 대사를 표시하는 플러그인
 ## httpconnection
 
 http연결을 하여 DynamoDB와 통신하는 플러그인
+
+
+---
+
+## letterBuild
+
+글자를 입력하는데 도움이 되는 플러그인  
+사용시 블럭으로 글자를 입력한다.  
